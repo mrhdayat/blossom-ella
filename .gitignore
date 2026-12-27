@@ -4,6 +4,7 @@
 graphify-out/
 # Dibuat ulang oleh "Siapkan Deploy.command"
 deploy/
+.wrangler/
 # Salinan taman lama
 cadangan/
 # Foto acuan milik orang lain, hanya untuk dilihat saat membuat taman
