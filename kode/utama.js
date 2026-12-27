@@ -1,8 +1,8 @@
 // Halamannya: tulisan pembuka, jari dan tombol, suara, dan surat. Tamannya sendiri ada di taman.js.
 import { buatSuara } from './suara.js';
 import { bisa, dengarkan } from './mikrofon.js';
+import { sapaan, uraikan } from './surat.js';
 const $ = (id) => document.getElementById(id), kanvas = $('layar'), suara = buatSuara(), media = (q) => matchMedia(q).matches, layar = () => ({ w: kanvas.clientWidth, h: kanvas.clientHeight, dpr: devicePixelRatio });
-const sapaan = (s) => s.length < 40; // paragraf pertama yang pendek ("Ella,") ditulis besar
 const WAKTU = ['pagi', 'siang', 'sore', 'senja', 'malam'], tampilJam = (v) => { const m = $('matahari'), w = WAKTU[Math.round(v)]; m.style.setProperty('--u', v / 4); m.dataset.waktu = w; $('jam').setAttribute('aria-valuetext', w); suara.jam(v); }; tampilJam(4);
 const NAMA_BUNGA = { tulip: 'tulip', kosmos: 'kosmos', margerit: 'margerit', karpet: 'floks', mawar: 'mawar', lavender: 'lavender' };
 const asalLembar = (e, x, y) => { e.style.setProperty('--x', ((x + 1) / 2) * innerWidth - e.offsetLeft - e.offsetWidth / 2 + 'px'); e.style.setProperty('--y', ((1 - y) / 2) * innerHeight - e.offsetTop - e.offsetHeight / 2 + 'px'); }; // titik kupu-kupu kertasnya, dilihat dari tengah lembarnya
@@ -81,6 +81,5 @@ $('lukis').addEventListener('click', () => { const nyala = document.body.dataset
 $('hapus').addEventListener('click', () => { berbintang = false; document.body.dataset.lukis = ''; suara.hapus(); kirim({ j: 'hapus' }); $('lukis').focus(); });
 // Isi surat ada di surat.txt supaya mudah diganti; paragraf dipisah satu baris kosong
 fetch('./surat.txt').then((r) => (r.ok ? r.text() : Promise.reject('surat.txt tidak terbaca'))).then((s) => {
-  const p = s.trim().split(/\n\s*\n/); $('isi').dataset.sapa = sapaan(p[0]); for (const q of p) $('isi').appendChild(document.createElement('p')).textContent = q;
-  lembar = p.slice(0, -1).slice(0, 5).map((q) => (q.length > 220 ? q.slice(0, 215).replace(/\s+\S*$/, '') + ' …' : q)); // ditemukan satu per satu di jalan; paragraf terakhir baru datang bersama lenteranya
+  const { p, potongan } = uraikan(s); lembar = potongan; $('isi').dataset.sapa = sapaan(p[0]); for (const q of p) $('isi').appendChild(document.createElement('p')).textContent = q;
 });

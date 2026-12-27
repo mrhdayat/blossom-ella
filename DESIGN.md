@@ -48,7 +48,7 @@ Letak jari di HP pemberi hadiah sama dengan letak kupu-kupu biru di layar Ella, 
 
 ## Potongan surat dan buket
 
-Sebelum lenteranya datang, Ella menemukan isi suratnya sepotong demi sepotong. Tiap paragraf, kecuali yang terakhir, terlipat jadi kupu-kupu kertas yang menunggu di tepi jalan, paling banyak lima. Kupu-kupu biru berputar di dekat potongan berikutnya. Begitu didekati, kupu-kupu kertas itu terbang ke depan Ella dan membuka jadi selembar kertas. Setelah terbaca, ia melipat lagi dan ikut terbang bersama yang biru.
+Sebelum lenteranya datang, Ella menemukan isi suratnya sepotong demi sepotong. Tiap paragraf, kecuali yang terakhir, terlipat jadi kupu-kupu kertas yang menunggu di tepi jalan, paling banyak lima. Sapaannya digabung dengan paragraf berikutnya, dan surat yang hanya satu paragraf tampil utuh, supaya tidak ada kertas yang hanya bertuliskan "Ella," (`kode/surat.js`). Kupu-kupu biru berputar di dekat potongan berikutnya. Begitu didekati, kupu-kupu kertas itu terbang ke depan Ella dan membuka jadi selembar kertas. Setelah terbaca, ia melipat lagi dan ikut terbang bersama yang biru.
 
 Potongan yang terlewat menyusul sendiri, dan lenteranya menunggu sampai semuanya terbaca. Di akhir, semua kupu-kupu kertas masuk ke amplop.
 

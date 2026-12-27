@@ -82,7 +82,7 @@ Browser hanya mengizinkan mikrofon di alamat yang aman: `http://localhost` di Ma
 
 Buka `surat.txt`, ganti isinya, lalu simpan. Pisahkan paragraf dengan satu baris kosong. Paragraf pertama tampil lebih besar kalau isinya kurang dari 40 huruf, jadi pakai untuk sapaan. Isi yang sekarang masih draf.
 
-Semua paragraf kecuali yang terakhir juga muncul satu per satu di jalan sebagai potongan surat, paling banyak lima. Paragraf terakhir baru terbaca saat suratnya datang, jadi taruh kalimat yang paling penting di sana. Potongan yang lebih dari 220 huruf dipendekkan di jalan, tapi di suratnya tetap utuh.
+Semua paragraf kecuali yang terakhir juga muncul satu per satu di jalan sebagai potongan surat, paling banyak lima. Sapaan yang pendek digabung dengan paragraf sesudahnya. Kalau suratnya hanya sapaan dan satu paragraf, atau satu paragraf saja, seluruh isinya sudah terbaca di jalan. Paragraf terakhir baru terbaca saat suratnya datang, jadi taruh kalimat yang paling penting di sana. Potongan yang lebih dari 220 huruf dipendekkan di jalan, tapi di suratnya tetap utuh.
 
 Untuk melihat hasilnya tanpa berjalan dari awal, tambahkan `?akhir` di belakang alamatnya, misalnya `http://localhost:8090/?akhir`. Maju sedikit, lalu tunggu sekitar setengah menit sampai lenteranya datang.
 
