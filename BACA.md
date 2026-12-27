@@ -23,10 +23,10 @@ Folder ini boleh diganti namanya atau dipindah. Mac-nya perlu Node.js.
 
 1. Pastikan `surat.txt` sudah berisi tulisan Anda. Siapa pun yang punya alamat tamannya bisa membaca surat itu.
 2. Klik dua kali `Siapkan Deploy.command`. Folder `deploy` terbuka, isinya sekitar 33 MB.
-3. Unggah isi folder `deploy` ke hosting berkas statis. Tidak perlu server khusus dan tidak ada langkah build.
+3. Buka Terminal di folder ini, lalu jalankan `npx wrangler pages deploy deploy --project-name blossom-ella --branch main`. Isinya naik ke https://blossom-ella.pages.dev (Cloudflare Pages).
 4. Buka alamatnya sekali di laptop dan jalan sampai suratnya datang, sebelum alamatnya dikirim ke Ella.
 
-Setiap kali taman atau suratnya diubah, ulangi dari langkah 2. Kunjungan pertama mengunduh sekitar 20 MB, jadi di Wi-Fi yang lambat halaman pembukanya bisa bertahan beberapa detik lebih lama.
+Setiap kali taman atau suratnya diubah, ulangi dari langkah 2. Hosting berkas statis lain juga bisa dipakai: unggah saja isi folder `deploy`. Kunjungan pertama mengunduh sekitar 20 MB, jadi di Wi-Fi yang lambat halaman pembukanya bisa bertahan beberapa detik lebih lama.
 
 Tampilan yang sekarang disetel untuk laptop. iPhone menyusul. Menerbangkan kupu-kupu dari HP lain hanya jalan lewat `Buka Taman di HP.command`, tidak di alamat daring.
 

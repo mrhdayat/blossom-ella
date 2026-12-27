@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "deploy/index.html"
+        ],
+        "createdAt": "2026-12-27T03:41:40.408Z",
+        "reason": "DESIGN.md:108 mencatat kabut #f7f2ea sebagai warna halaman pembuka, disamakan dengan kertas sketsa pensil di adegan pertama"
+      }
+    ]
+  }
+}

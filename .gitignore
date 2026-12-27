@@ -4,8 +4,7 @@
 graphify-out/
 # Dibuat ulang oleh "Siapkan Deploy.command"
 deploy/
-# Pribadi, jangan masuk repo publik. Tanpa surat.txt taman tidak bisa membuka suratnya, jadi buat berkas itu dulu setelah menyalin repo ini
-surat.txt
+# Salinan taman lama
 cadangan/
 # Foto acuan milik orang lain, hanya untuk dilihat saat membuat taman
 acuan/foto/
