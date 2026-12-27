@@ -1,0 +1,2 @@
+exec(open('./gabung.py').read().split("W=np.zeros")[0])
+i=bpy.data.images.load('kerja/unduh/langit/overcast_soil_puresky.hdr'); w,h=i.size; a=np.empty(w*h*4,np.float32); i.pixels.foreach_get(a); a=a.reshape(h,w,4)[h//2:,:,:3]; m=a.mean(); print('ukuran',w,h,'rata',m,'maks',a.max()); c=a/m; c=c/(1+c)*1.25; o=np.ones((h//2,w,4)); o[...,:3]=dari(np.clip(c,0,1)); tulis('kerja/kartu/langit.png',o[::-1])

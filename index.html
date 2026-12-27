@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taman Ella</title>
+<meta name="description" content="Taman bunga yang bisa dijelajahi, dibuat untuk Ella.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 3 12 7 8c3-3 7-2 9 2 2-4 6-5 9-2 4 4 3 11-9 20z' fill='%23a3155f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./gaya.css">
+</head>
+<body>
+<canvas id="layar" tabindex="0" role="application" aria-label="Taman bunga tiga dimensi. Panah atau W A S D untuk berjalan, geser untuk melihat, E untuk memetik bunga."></canvas>
+
+<main id="pembuka">
+  <h1><svg id="nama" aria-hidden="true"></svg><span class="tersembunyi">Taman Ella</span></h1>
+  <p>Sebuah taman, untuk kamu jelajahi pelan-pelan. Nyalakan suaranya, ya.</p>
+  <div class="tempat">
+    <p id="muat" role="progressbar" aria-label="Menyiapkan taman" aria-valuemin="0" aria-valuemax="100">Menanam bunga, <span id="persen">0%</span></p>
+    <button id="masuk" type="button">Buka tamannya</button>
+  </div>
+</main>
+
+<button id="suara" type="button" aria-pressed="true" aria-label="Suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z"/><path class="nyala" d="M15.2 8.8a4.6 4.6 0 0 1 0 6.4M17.6 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="mati" d="m15.4 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg></button>
+
+<p id="petunjuk" class="petunjuk"><span class="jari">Geser untuk melihat, tahan untuk berjalan.</span><span class="tetikus">Geser untuk melihat. Panah atau W A S D untuk berjalan.</span></p>
+
+<div id="matahari"><svg class="lintasan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100" vector-effect="non-scaling-stroke"/></svg><span aria-hidden="true"><svg class="siang" viewBox="-12 -12 24 24"><circle r="5"/><path d="M0-7.6v-3M0 7.6v3M-7.6 0h-3M7.6 0h3M-5.4-5.4l-2.1-2.1M5.4 5.4l2.1 2.1M-5.4 5.4l-2.1 2.1M5.4-5.4l2.1-2.1"/></svg><svg class="malam" viewBox="-12 -12 24 24"><path d="M3.4-8.2A8.6 8.6 0 1 0 8.6 3.2 7 7 0 0 1 3.4-8.2z"/></svg></span><input id="jam" type="range" min="0" max="4" step="0.01" value="4" aria-label="Waktu di taman" aria-valuetext="malam"></div>
+<p id="ajakJam" class="petunjuk atas">Tarik bulannya, siang datang lagi.</p>
+<p id="ajakLukis" class="petunjuk atas"><span class="jari">Gambar di langit pakai jarimu. Dua jari untuk menoleh.</span><span class="tetikus">Klik lalu geser untuk menggambar di langit.</span></p>
+
+<p id="petunjuk2" class="petunjuk"><span class="jari">Sentuh bunga untuk memetiknya.</span><span class="tetikus">Klik bunga untuk memetiknya, atau tekan E.</span></p>
+
+<div id="tiup" class="bawah" hidden>
+  <p id="kataTiup" role="status"></p>
+  <button id="mik" type="button">Tiup lewat mikrofon</button>
+</div>
+
+<div id="lembar" role="status"><p></p></div>
+
+<div class="bawah">
+  <button id="buka" type="button">Buka suratnya</button>
+  <button id="turun" type="button">Turun ke taman</button>
+  <button id="lukis" type="button">Lukis langit</button>
+  <button id="hapus" type="button">Hapus</button>
+</div>
+
+<dialog id="surat" aria-label="Surat untuk Ella">
+  <div id="isi" tabindex="-1" autofocus></div>
+  <figure id="buket" hidden><figcaption><p id="meja" hidden>Ketuk buketnya, lalu taruh di mejamu.</p><a href="#buket" download="buket-ella.jpg">Simpan gambar buketnya</a></figcaption></figure>
+  <form method="dialog"><button>Lipat suratnya</button></form>
+</dialog>
+
+<div id="gagal" role="alert" hidden><p></p><button type="button" onclick="location.reload()">Muat ulang</button></div>
+
+<script type="module" src="./kode/pembuka.js"></script>
+<script type="module" src="./kode/utama.js"></script>
+</body>
+</html>

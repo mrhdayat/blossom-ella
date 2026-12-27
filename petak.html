@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petak contoh: lorong sakura</title>
+<meta name="description" content="Sepotong lorong sakura untuk menilai seberapa nyata tampilannya.">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #dfe3e6; color: #23262a; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  canvas:focus-visible, button:focus-visible { outline: 3px solid #1d5fbf; outline-offset: -3px; }
+  #muat, #cara { position: fixed; left: 50%; translate: -50% 0; margin: 0; text-align: center; text-wrap: balance; transition: opacity .8s; }
+  #muat { top: 45%; width: min(90vw, 26rem); }
+  #cara { bottom: calc(5.6rem + env(safe-area-inset-bottom)); width: max-content; max-width: 86vw; padding: .5rem .9rem; border-radius: 8px; background: rgb(22 24 26 / .72); color: #fff; font-size: .95rem; pointer-events: none; }
+  #jalan { position: fixed; left: 50%; bottom: calc(1.4rem + env(safe-area-inset-bottom)); translate: -50% 0; min-width: 8.5rem; min-height: 3.2rem; border: 0; border-radius: 999px; background: rgb(22 24 26 / .72); color: #fff; font: inherit; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #jalan:active { background: rgb(22 24 26 / .92); }
+  .hilang { opacity: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1 id="muat" style="font-size:1.05rem;font-weight:500" role="status">Menyiapkan petak contoh…</h1>
+<canvas tabindex="0" aria-label="Lorong sakura. Geser untuk menoleh, tombol panah atau W A S D untuk berjalan."></canvas>
+<p id="cara" class="hilang">Geser untuk menoleh. Tahan tombol Jalan atau W untuk maju.</p>
+<button id="jalan" type="button" hidden>Jalan</button>
+<script type="module" src="kode/petak.js"></script>
+</body>
+</html>

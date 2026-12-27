@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kupu-kupu biru di taman Ella</title>
+<meta name="description" content="Menerbangkan kupu-kupu biru yang menuntun Ella di tamannya.">
+<meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-105 -75 210 150' fill='%231f7fe8'%3E%3Cpath id='a' d='M2 -5L12 -17L26 -31L42 -45L60 -57L76 -65L90 -69L96 -67L100 -63L99 -55L96 -45L92 -35L87 -24L81 -13L74 -3L63 3L50 7L37 7L24 6L11 5L2 2L1 -1zM2 0L11 -3L24 -2L36 -1L49 2L60 7L68 13L74 21L77 30L77 40L74 49L69 58L62 65L53 70L44 72L35 71L27 67L21 58L15 49L10 38L6 25L2 11z'/%3E%3Cuse href='%23a' transform='scale(-1 1)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./gaya.css">
+<style>
+main { position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: .8rem; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+h1 { margin: 0; font: inherit; font-size: 1.375rem; line-height: 1.25; color: var(--mawar); }
+#kabar { margin: .1rem 0 0; text-wrap: balance; }
+#peta { flex: none; width: 3.5rem; height: 3.5rem; overflow: visible; fill: none; stroke: var(--mawar); stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; }
+#peta circle { fill: var(--tinta); stroke: var(--kabut); stroke-width: 2.1; transition: cx 1s linear, cy 1s linear; }
+.wadah { container-type: size; display: grid; place-items: center; }
+#bidang { position: relative; width: min(100cqw, 100cqh * var(--lebar, .62)); aspect-ratio: var(--lebar, .62); border-radius: 1.4rem; overflow: hidden; background: linear-gradient(#a9c8ea, #dfe6f1 52%, #b9cf92 54%, #7f9c55); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#bidang:active { cursor: grabbing; }
+#bidang:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+#bidang img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s linear; pointer-events: none; }
+#bidang img.depan { opacity: 1; }
+#kupu { position: absolute; left: 50%; top: 50%; width: 3.6rem; margin: -1.3rem -1.8rem; overflow: visible; filter: drop-shadow(0 .4rem .35rem rgb(40 10 40 / .35)); transform: translate(calc(var(--x, 0) * 50cqw), calc(var(--y, 0) * -50cqh)); opacity: .5; transition: opacity .3s ease-out; }
+.terbang #kupu { opacity: 1; }
+.kanvas { container-type: size; position: absolute; inset: 0; pointer-events: none; }
+#kupu .sayap { fill: #2d8bf0; stroke: #0a1030; stroke-width: 7; stroke-linejoin: round; animation: kepak .17s ease-in-out infinite alternate; }
+#kupu ellipse { fill: #1a1020; }
+@keyframes kepak { to { transform: scaleX(.42); } }
+#ajak { margin: 0; text-align: center; text-wrap: balance; }
+.utuh { white-space: nowrap; }
+footer { display: flex; justify-content: center; gap: .7rem; }
+footer button { flex: 0 1 12rem; padding-inline: .8rem; font-size: clamp(1.0625rem, 5.3vw, 1.1875rem); }
+footer button:disabled { background: #7d5a6d; cursor: default; }
+@media (max-height: 26rem) { main { grid-template: 'atas bidang' minmax(0, 1fr) 'bawah bidang' auto / minmax(9rem, 14rem) minmax(0, 1fr); } header { grid-area: atas; flex-direction: column; align-items: start; justify-content: start; } .wadah { grid-area: bidang; } #ajak { display: none; } footer { grid-area: bawah; flex-direction: column; } footer button { flex: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Kupu-kupu birumu</h1><p id="kabar" role="status">Menyambung ke taman Ella.</p></div>
+    <!-- jalan setapaknya, dalam meter: JALAN di kode/dunia.js, tiap titik kesepuluh --><svg id="peta" viewBox="-28 -29.7 64.5 64.5" aria-hidden="true"><path d="M3.5 31L1.8 28.8L0 26.6L-1.7 24.4L-3.4 22.1L-5 19.9L-6.7 17.6L-8.3 15.3L-9.9 13L-11.5 10.7L-13 8.3L-14.5 6L-16 3.6L-17.4 1.1L-18.7 -1.4L-19.9 -3.9L-21 -6.4L-22 -9.1L-22.4 -11.9L-22.2 -14.7L-21.7 -17.4L-20.5 -20L-18.8 -22.1L-16.6 -23.9L-14.1 -25.2L-11.4 -25.7L-8.6 -25.6L-5.8 -25L-3.3 -23.9L-0.9 -22.4L1.2 -20.5L2.7 -18.1L4.7 -16.4L6.7 -18.4L8.2 -20.7L10.3 -22.6L12.6 -24.2L15.1 -25.4L17.9 -25.8L20.7 -25.6L23.4 -24.8L25.7 -23.3L27.7 -21.4L29.3 -19.1L30.3 -16.4L30.8 -13.7L31 -10.9L30.8 -8.1L30.3 -5.3L29.6 -2.6L28.6 0L27.4 2.5L25.9 4.9L24.2 7.1L22.2 9.2L20 10.9L17.8 12.6"/><circle r="5.8" cx="-4" cy="21"/></svg>
+  </header>
+  <div class="wadah"><div id="bidang" tabindex="0" role="application" aria-label="Layar Ella. Geser, atau pakai tombol panah, untuk menerbangkan kupu-kupu birunya.">
+    <img alt=""><img alt="">
+    <div class="kanvas"><svg id="kupu" viewBox="-105 -75 210 150" aria-hidden="true"><g class="sayap"><path d="M2 0L11 -3L24 -2L36 -1L49 2L60 7L68 13L74 21L77 30L77 40L74 49L69 58L62 65L53 70L44 72L35 71L27 67L21 58L15 49L10 38L6 25L2 11z"/><path d="M2 -5L12 -17L26 -31L42 -45L60 -57L76 -65L90 -69L96 -67L100 -63L99 -55L96 -45L92 -35L87 -24L81 -13L74 -3L63 3L50 7L37 7L24 6L11 5L2 2L1 -1z"/></g><g transform="scale(-1 1)"><g class="sayap"><path d="M2 0L11 -3L24 -2L36 -1L49 2L60 7L68 13L74 21L77 30L77 40L74 49L69 58L62 65L53 70L44 72L35 71L27 67L21 58L15 49L10 38L6 25L2 11z"/><path d="M2 -5L12 -17L26 -31L42 -45L60 -57L76 -65L90 -69L96 -67L100 -63L99 -55L96 -45L92 -35L87 -24L81 -13L74 -3L63 3L50 7L37 7L24 6L11 5L2 2L1 -1z"/></g></g><ellipse rx="6" ry="36" cy="4"/></svg></div>
+  </div></div>
+  <p id="ajak">Geser jarimu di gambarnya. <span class="utuh">Kupu-kupu</span> di layar Ella ikut.</p>
+  <footer><button type="button" data-gambar="hati">Gambar hati</button><button type="button" data-gambar="ella">Tulis Ella</button></footer>
+</main>
+<script type="module" src="./kode/sayap.js"></script>
+</body>
+</html>
